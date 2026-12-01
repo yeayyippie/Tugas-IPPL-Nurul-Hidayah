@@ -1,0 +1,52 @@
+name: Automation Test Staging
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+    branches: [ main, master ]
+
+jobs:
+  run-staging-tests:
+    runs-on: ubuntu-latest
+
+    env:
+      BASE_URL: ${{ secrets.BASE_URL }}
+      TEST_USER: ${{ secrets.TEST_USER }}
+      TEST_PASS: ${{ secrets.TEST_PASS }}
+      BROWSER: chrome
+      HEADLESS: "true"
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+          cache-dependency-path: minggu-13-automation/requirements.txt
+
+      - name: Install Dependencies
+        working-directory: minggu-13-automation
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt
+
+      - name: Run Health Check Staging
+        working-directory: minggu-13-automation
+        run: python health_check.py
+
+      - name: Run PyTest UI Automation (Headless)
+        working-directory: minggu-13-automation
+        run: |
+          mkdir -p reports
+          python -m pytest -v --headless --junitxml=reports/junit-report.xml
+
+      - name: Upload Test Report Artifact
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: staging-test-report
+          path: minggu-13-automation/reports/

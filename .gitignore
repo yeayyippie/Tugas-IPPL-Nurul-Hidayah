@@ -1,0 +1,18 @@
+# Environment variables & secrets
+.env
+*.env
+!.env.example
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# Python cache & pytest artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Laporan hasil test (kecuali .gitkeep)
+reports/*
+!reports/.gitkeep
