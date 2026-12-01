@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 
 load_dotenv()
 
-BASE_URL = os.getenv("BASE_URL", "https://the-internet.herokuapp.com").rstrip("/")
+BASE_URL = (os.getenv("BASE_URL") or "https://the-internet.herokuapp.com").strip().rstrip("/")
 TARGET_URL = f"{BASE_URL}/login"
 MAX_RETRIES = 3
 RETRY_DELAY = 5

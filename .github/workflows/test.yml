@@ -28,6 +28,11 @@ jobs:
           cache: "pip"
           cache-dependency-path: minggu-13-automation/requirements.txt
 
+      - name: Setup Chrome Browser
+        uses: browser-actions/setup-chrome@v1
+        with:
+          chrome-version: stable
+
       - name: Install Dependencies
         working-directory: minggu-13-automation
         run: |

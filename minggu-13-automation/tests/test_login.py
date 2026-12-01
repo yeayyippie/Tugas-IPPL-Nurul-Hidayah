@@ -4,9 +4,9 @@ from pages.login_page import LoginPage
 
 load_dotenv()
 
-BASE_URL = os.getenv("BASE_URL", "https://the-internet.herokuapp.com")
-VALID_USER = os.getenv("TEST_USER", "tomsmith")
-VALID_PASS = os.getenv("TEST_PASS", "SuperSecretPassword!")
+BASE_URL = (os.getenv("BASE_URL") or "https://the-internet.herokuapp.com").strip()
+VALID_USER = (os.getenv("TEST_USER") or "tomsmith").strip()
+VALID_PASS = (os.getenv("TEST_PASS") or "SuperSecretPassword!").strip()
 
 
 def test_login_berhasil(driver):

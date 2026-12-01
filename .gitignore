@@ -14,5 +14,5 @@ __pycache__/
 .pytest_cache/
 
 # Laporan hasil test (kecuali .gitkeep)
-reports/*
-!reports/.gitkeep
+**/reports/*
+!**/reports/.gitkeep
